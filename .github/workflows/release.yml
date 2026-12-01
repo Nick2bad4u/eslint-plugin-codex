@@ -47,7 +47,7 @@ jobs:
 
         steps:
             - name: "Harden the runner"
-              uses: "step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c" # v2.21.0
+              uses: "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c" # v2.23.0
               with:
                   egress-policy: "audit"
 
@@ -59,7 +59,7 @@ jobs:
                   ref: "main"
 
             - name: "Setup Node.js and npm registry"
-              uses: "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020" # v7.0.0
+              uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1" # v7.1.0
               with:
                   node-version-file: ".node-version"
                   registry-url: "${{ env.NPM_REGISTRY_URL }}"
@@ -69,7 +69,7 @@ jobs:
               run: "npm install --global npm@12.0.2"
 
             - name: "Setup Go for native scanners"
-              uses: "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e" # v7.0.0
+              uses: "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5" # v7.1.0
               with:
                   cache: false
                   go-version: "stable"
@@ -248,7 +248,7 @@ jobs:
                   echo "main_reconciliation_required=true" >> "$GITHUB_OUTPUT"
 
             - name: "Create GitHub release"
-              uses: "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64" # v3.0.3
+              uses: "softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3" # v3.0.4
               with:
                   body_path: "${{ env.RELEASE_NOTES_PATH }}"
                   draft: false
